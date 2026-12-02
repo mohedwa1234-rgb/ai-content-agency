@@ -1,0 +1,27 @@
+name: Daily Standup
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # كل يوم الساعة 06:00 UTC — عدّل حسب توقيت محمد
+  workflow_dispatch:
+
+jobs:
+  standup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run agents in order
+        run: |
+          python scripts/run_agent.py --all --project "daily-standup"
+
+      - name: Show today's report
+        run: |
+          ls -l reports/
+          cat reports/standup-$(date +%F).md || echo "No report yet"

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.DS_Store
+*.mp4
+*.mov
+*.wav
+*.mp3
+reports/standup-*.md
+!reports/standup-2026-12-02.md
