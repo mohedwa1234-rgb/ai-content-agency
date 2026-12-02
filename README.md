@@ -59,3 +59,8 @@ python scripts/run_agent.py --all --project "daily-standup"
 
 ## المشروع الجاري
 `projects/batch-2-boost-series.md` — الدفعة الثانية: 10 مشاهد بنفس سلسلة إعلانات Boost، بانتظار المراجعة والموافقة.
+
+## النشر على Render
+الموقع العام للوكالة صفحة ثابتة في `public/index.html`، وتُنشر على Render كموقع ثابت من هذا المستودع.
+`render.yaml` يعرّف الخدمة: موقع ثابت، مجلد النشر `public`.
+للنشر: في Render اختر New ← Static Site، واربط حساب GitHub نفسه (`mohedwa1234-rgb`)، واختر مستودع `ai-content-agency`، واترك إعدادات `render.yaml` كما هي. كل دفع جديد على `main` يعيد النشر تلقائياً.
